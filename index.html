@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Command Center - Enterprise Network Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Animated Background -->
+        <div class="background-animation">
+            <div class="network-particles"></div>
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h1 class="logo-text">WiFi Command</h1>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul class="nav-list">
+                    <li class="nav-item active" data-page="dashboard">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-dashboard nav-icon"></i>
+                            <span class="nav-text">Dashboard</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="devices">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-mobile-alt nav-icon"></i>
+                            <span class="nav-text">Connected Devices</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="access-points">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-broadcast-tower nav-icon"></i>
+                            <span class="nav-text">Access Points</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="health">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-heartbeat nav-icon"></i>
+                            <span class="nav-text">Network Health</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="bandwidth">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-chart-line nav-icon"></i>
+                            <span class="nav-text">Bandwidth Usage</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="alerts">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-bell nav-icon"></i>
+                            <span class="nav-text">Alerts & Logs</span>
+                            <span class="alert-badge">3</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="settings">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-cog nav-icon"></i>
+                            <span class="nav-text">Settings</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                    <li class="nav-item" data-page="scanner">
+                        <a href="#" class="nav-link">
+                            <i class="fas fa-radar nav-icon"></i>
+                            <span class="nav-text">Network Scanner</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <button class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 class="page-title">Network Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator online">
+                        <span class="status-dot"></span>
+                        <span class="status-text">System Online</span>
+                    </div>
+                    <div class="header-actions">
+                        <button class="action-btn" id="wizardBtn">
+                            <i class="fas fa-magic"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Status Cards Row -->
+                <div class="status-cards-grid">
+                    <div class="status-card">
+                        <div class="card-header">
+                            <div class="card-icon wifi-icon">
+                                <i class="fas fa-wifi"></i>
+                            </div>
+                            <div class="card-status active"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Wi-Fi Status</h3>
+                            <p class="card-value">Active</p>
+                            <div class="card-subtitle">
+                                <span class="signal-strength strong">Signal: Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="card-header">
+                            <div class="card-icon devices-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="card-status active"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Connected Devices</h3>
+                            <p class="card-value" id="device-count">24</p>
+                            <div class="card-subtitle">
+                                <span class="trend up">+3 from yesterday</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="card-header">
+                            <div class="card-icon speed-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <div class="card-status active"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Network Speed</h3>
+                            <p class="card-value" id="network-speed">847 Mbps</p>
+                            <div class="card-subtitle">
+                                <span class="signal-strength strong">Download: 847 Mbps</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="card-header">
+                            <div class="card-icon latency-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="card-status active"></div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Latency</h3>
+                            <p class="card-value" id="latency">12ms</p>
+                            <div class="card-subtitle">
+                                <span class="signal-strength good">Excellent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="charts-row">
+                    <div class="chart-container bandwidth-chart">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Bandwidth Usage</h3>
+                            <div class="chart-controls">
+                                <button class="control-btn active" data-period="1h">1H</button>
+                                <button class="control-btn" data-period="24h">24H</button>
+                                <button class="control-btn" data-period="7d">7D</button>
+                            </div>
+                        </div>
+                        <div class="chart-content">
+                            <canvas id="bandwidthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container signal-chart">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Signal Strength</h3>
+                            <div class="signal-meter">
+                                <div class="circular-meter">
+                                    <canvas id="signalMeter"></canvas>
+                                    <div class="meter-value">
+                                        <span class="value">-45</span>
+                                        <span class="unit">dBm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Network Heatmap -->
+                <div class="heatmap-container">
+                    <div class="heatmap-header">
+                        <h3 class="heatmap-title">Access Point Coverage Heatmap</h3>
+                        <div class="heatmap-legend">
+                            <div class="legend-item">
+                                <div class="legend-color excellent"></div>
+                                <span>Excellent</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color good"></div>
+                                <span>Good</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color fair"></div>
+                                <span>Fair</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color poor"></div>
+                                <span>Poor</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="heatmap-content">
+                        <div class="heatmap-grid" id="heatmapGrid">
+                            <!-- Heatmap will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-container">
+                    <div class="activity-header">
+                        <h3 class="activity-title">Recent Network Activity</h3>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                    <div class="activity-list" id="activityList">
+                        <!-- Activity items will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Settings Page (Hidden by default) -->
+        <div class="page-content" id="settings-page" style="display: none;">
+            <div class="settings-container">
+                <div class="settings-header">
+                    <h2>Router Configuration</h2>
+                    <p>Configure your router's API credentials for real-time monitoring</p>
+                </div>
+
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Router Type</h3>
+                        <div class="form-group">
+                            <label>Select Router Brand</label>
+                            <select id="routerType" class="form-control">
+                                <option value="">-- Select Router --</option>
+                                <option value="tplink">TP-Link (KASA/Cloud)</option>
+                                <option value="asus">ASUS (Asuswrt)</option>
+                                <option value="netgear">Netgear (Nighthawk)</option>
+                                <option value="openwrt">OpenWrt/DD-WRT</option>
+                                <option value="generic">Generic SNMP</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Network Connection</h3>
+                        <div class="form-group">
+                            <label>Router IP Address</label>
+                            <input type="text" id="routerIP" class="form-control" placeholder="192.168.1.1" value="192.168.1.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input type="text" id="routerPort" class="form-control" placeholder="80" value="80">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>Authentication</h3>
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="routerUsername" class="form-control" placeholder="admin">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="routerPassword" class="form-control" placeholder="••••••••">
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>API Settings</h3>
+                        <div class="form-group">
+                            <label>API Key (if required)</label>
+                            <input type="text" id="apiKey" class="form-control" placeholder="Your API key">
+                        </div>
+                        <div class="form-group">
+                            <label>Update Interval (seconds)</label>
+                            <input type="number" id="updateInterval" class="form-control" value="5" min="1" max="60">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn btn-primary" id="testConnection">Test Connection</button>
+                    <button class="btn btn-success" id="saveSettings">Save Settings</button>
+                    <button class="btn btn-secondary" id="resetSettings">Reset to Default</button>
+                </div>
+
+                <div class="connection-status" id="connectionStatus">
+                    <div class="status-icon">
+                        <i class="fas fa-circle-notch fa-spin"></i>
+                    </div>
+                    <div class="status-text">Not configured</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Network Scanner Page (Hidden by default) -->
+        <div class="page-content" id="scanner-page" style="display: none;">
+            <div class="scanner-container">
+                <div class="scanner-header">
+                    <h2>Network Scanner</h2>
+                    <p>Discover devices connected to your local network</p>
+                </div>
+
+                <div class="scanner-controls">
+                    <button class="btn btn-primary" id="startScan">
+                        <i class="fas fa-radar"></i> Start Scan
+                    </button>
+                    <button class="btn btn-secondary" id="stopScan" disabled>
+                        <i class="fas fa-stop"></i> Stop Scan
+                    </button>
+                    <div class="scan-options">
+                        <label>
+                            <input type="checkbox" id="deepScan" checked> Deep Scan
+                        </label>
+                        <label>
+                            <input type="checkbox" id="portScan"> Port Scan
+                        </label>
+                    </div>
+                </div>
+
+                <div class="scan-progress" id="scanProgress" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">Scanning: <span id="scanRange">192.168.1.1-254</span></div>
+                </div>
+
+                <div class="scanner-results" id="scannerResults">
+                    <div class="results-header">
+                        <h3>Discovered Devices</h3>
+                        <div class="results-count">
+                            <span id="deviceCount">0</span> devices found
+                        </div>
+                    </div>
+                    <div class="device-list" id="deviceList">
+                        <!-- Devices will be added here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Connection Wizard Modal -->
+        <div class="wizard-modal" id="wizardModal" style="display: none;">
+            <div class="wizard-overlay"></div>
+            <div class="wizard-container">
+                <div class="wizard-header">
+                    <h2>Connection Setup Wizard</h2>
+                    <button class="wizard-close" id="wizardClose">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <div class="wizard-content">
+                    <div class="wizard-step active" id="step1">
+                        <div class="step-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <h3>Welcome to Wi-Fi Command Center</h3>
+                        <p>Let's set up your router connection for real-time monitoring</p>
+                        <div class="step-actions">
+                            <button class="btn btn-primary" onclick="nextStep()">Get Started</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" id="step2">
+                        <div class="step-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Auto-Detect Router</h3>
+                        <p>We'll try to find your router automatically</p>
+                        <div class="detection-results" id="detectionResults">
+                            <div class="loading-spinner">
+                                <i class="fas fa-circle-notch fa-spin"></i>
+                                <span>Scanning network...</span>
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-secondary" onclick="previousStep()">Back</button>
+                            <button class="btn btn-primary" id="manualSetup" onclick="nextStep()">Manual Setup</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" id="step3">
+                        <div class="step-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3>Router Configuration</h3>
+                        <p>Enter your router details</p>
+                        <div class="wizard-form">
+                            <div class="form-group">
+                                <label>Router IP Address</label>
+                                <input type="text" id="wizardRouterIP" placeholder="192.168.1.1">
+                            </div>
+                            <div class="form-group">
+                                <label>Router Brand</label>
+                                <select id="wizardRouterType">
+                                    <option value="tplink">TP-Link</option>
+                                    <option value="asus">ASUS</option>
+                                    <option value="netgear">Netgear</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Admin Username</label>
+                                <input type="text" id="wizardUsername" placeholder="admin">
+                            </div>
+                            <div class="form-group">
+                                <label>Admin Password</label>
+                                <input type="password" id="wizardPassword" placeholder="••••••••">
+                            </div>
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-secondary" onclick="previousStep()">Back</button>
+                            <button class="btn btn-primary" onclick="testWizardConnection()">Test Connection</button>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" id="step4">
+                        <div class="step-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Setup Complete!</h3>
+                        <p>Your router is now connected. You can monitor your network in real-time.</p>
+                        <div class="setup-summary" id="setupSummary">
+                            <!-- Summary will be populated dynamically -->
+                        </div>
+                        <div class="step-actions">
+                            <button class="btn btn-primary" onclick="finishWizard()">Go to Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-progress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Welcome</div>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Detect</div>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Configure</div>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Complete</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
